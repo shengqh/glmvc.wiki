@@ -6,6 +6,6 @@ RNAseq Somatic Mutation Caller
 
 [Requirement](https://github.com/shengqh/rsmc/wiki/Requirement)
 
-[Configuration file]
+[Configuration file](https://github.com/shengqh/rsmc/wiki/Configuration-file)
 
 [Usage]

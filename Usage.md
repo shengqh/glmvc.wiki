@@ -208,5 +208,19 @@ Copyright (C) 2013 Center for Quantitative Sciences/VUMC
 ```
 5. examples
 ```
-mono ~/rsmc/rsmc.exe all -t bam -b tophat2/NT/accepted_hits.bam,tophat2/TP/accepted_hits.bam -f hg19/hg19_chr.fa -c 8 -o result --annovar --annovar_buildver hg19  --rnaediting --rnaediting_db rnaediting/hg19.txt --distance --distance_insertion_bed tophat2/TP/insertions.bed --distance_deletion_bed tophat2/TP/deletions.bed --distance_junction_bed tophat2/TP/junctions.bed
+mono ~/rsmc/rsmc.exe 
+     all 
+     -t bam 
+     -b tophat2/NT/accepted_hits.bam,tophat2/TP/accepted_hits.bam 
+     -f hg19/hg19_chr.fa 
+     -c 8 
+     -o result 
+     --annovar 
+     --annovar_buildver hg19  
+     --rnaediting 
+     --rnaediting_db rnaediting/hg19.txt 
+     --distance 
+     --distance_insertion_bed tophat2/TP/insertions.bed 
+     --distance_deletion_bed tophat2/TP/deletions.bed 
+     --distance_junction_bed tophat2/TP/junctions.bed
 ```

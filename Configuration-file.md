@@ -1,4 +1,4 @@
-You can pre-define some program locations and parameter sets in the configuration file (rsmc.linux or rsmc.win)
+You need to define some program locations and parameter sets in the configuration file (rsmc.linux or rsmc.win)
 
 ```
 <?xml version="1.0" encoding="utf-8"?>

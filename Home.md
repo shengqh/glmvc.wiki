@@ -4,7 +4,7 @@ RNAseq Somatic Mutation Caller
 
 [Download binary file](https://sourceforge.net/projects/rsmc/files/latest/download?source=files)
 
-[Requirement]
+[Requirement](https://github.com/shengqh/rsmc/wiki/Requirement)
 
 [Configuration file]
 

@@ -8,4 +8,4 @@ RNAseq Somatic Mutation Caller
 
 [Configuration file](https://github.com/shengqh/rsmc/wiki/Configuration-file)
 
-[Usage]
+[Usage](https://github.com/shengqh/rsmc/wiki/Usage)

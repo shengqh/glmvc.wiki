@@ -206,7 +206,7 @@ Copyright (C) 2013 Center for Quantitative Sciences/VUMC
 
   -o DIRECTORY, --output=DIRECTORY    Required. Output directory
 ```
-5. examples
+5. example
 ```
 mono ~/rsmc/rsmc.exe 
      all 

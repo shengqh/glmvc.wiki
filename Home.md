@@ -1,4 +1,6 @@
-RNAseq Somatic Mutation Caller
+RNA Somatic Mutation Caller (RSMC): accurately identifying somatic mutation using RNAseq data
+
+***
 
 [Build from source](https://github.com/shengqh/rsmc/wiki/Build-from-source)
 

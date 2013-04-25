@@ -5,7 +5,7 @@
 1. [R] (http://www.r-project.org/) for filter, brglm and elrm packages installed
 
 1. [annovar] (http://www.openbioinformatics.org/annovar/) for annotation
-    in order to use annovar summarize_annovar.pl, you can download required databases using following scripts:
+    In order to use summarize_annovar.pl, you need to download required databases using following script:
 ```
 #assume that you have already put annovar directory into your path
 mkdir humandb

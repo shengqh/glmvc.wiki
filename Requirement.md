@@ -1,6 +1,7 @@
 GLMVC was developed using C# language under Microsoft Windows. The software can be run under command prompt window at Windows system with .Net framework 4.0+ installed. It can also be run under linux or Mac OS X with a runtime environment named mono installed.
 
-1. [mono] (http://www.mono-project.com/) for running program on linux
+# [mono] (http://www.mono-project.com/) 
+
 For Mac OS X user, you may download and install mono from [mono project](http://www.go-mono.com/mono-downloads/)
 
 For linux user, you may want to download and install mono source code as following. The mono will be installed into "/scratch/cqs/shengq1/mono/" and you may change it to where you want. The "make" command may take a few minutes.
@@ -30,16 +31,20 @@ After re-login into system, you can validate the installation using following co
         LLVM:          supported, not enabled.
         GC:            sgen
 
-1. [samtools] (http://samtools.sourceforge.net/) for pileup
+# [samtools] (http://samtools.sourceforge.net/) for pileup
 
-1. [R] (http://www.r-project.org/) for filter, brglm and stringr packages installed
+# [R] (http://www.r-project.org/) for filter
+
+brglm and stringr packages are required.
+
 ```
 #after you start R, install brglm and stringr packages
 install.packages("brglm","stringr")
 ```
 
-1. [annovar] (http://www.openbioinformatics.org/annovar/) for annotation
-    In order to use table_annovar.pl, you need to download required databases using following script:
+# [annovar] (http://www.openbioinformatics.org/annovar/) for annotation
+
+In order to use table_annovar.pl, you need to download required databases using following script:
 ```
 #assume that you have already put annovar directory into your path
 mkdir humandb

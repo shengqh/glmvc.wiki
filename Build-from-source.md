@@ -1,6 +1,4 @@
-1. Install Visual Studio 2012
-
-1. Install 7-zip to "C:\Program Files\7-Zip\"
+1. Install Visual Studio 2013
 
 1. download following source codes to same directory using [tortoisegit](https://code.google.com/p/tortoisegit/):
     
@@ -10,7 +8,7 @@
 
     git://github.com/shengqh/SQH.Lib.git
 
-    git://github.com/shengqh/rsmc.git
+    git://github.com/shengqh/GLMVC.git
     
-1. open rsmc/RSMC.sln at VisualStudio 2012 and build.
+1. open GLMVC/GLMVC.sln at VisualStudio 2013 and build.
 

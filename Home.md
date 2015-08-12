@@ -1,4 +1,4 @@
-GLMVC: accurately identifying somatic mutation using RNAseq data
+#GLMVC: accurately identifying somatic mutation using RNAseq data
 
 ==
 * [Introduction](#Introduction)
@@ -46,7 +46,7 @@ After re-login into system, you can validate the installation using following co
 <a name="Installation"/>
 #Installation
 ###Binary File
-Both 64bit version and 32bit version are provided in [github](https://github.com/shengqh/RCPA.Tools/releases). Download the file and decompress it to any folder you want, run ProteomicsTools.exe and have fun.
+Onlt 64bit version is provided in [github](https://github.com/shengqh/GLMVC/releases). Download the file and decompress it to any folder you want, run mono glmvc.exe in linux and have fun.
 
 ###Source
 The c# source code is also provided at following repositories. Visual Studio 2012 is recommended for compilation.

@@ -1,225 +1,191 @@
 ```
-[shengq1@vmps65 rsmc]$ mono rsmc.exe
-RNAseq Somatic Mutation Caller (RSMC) 1.0.0.0
-Copyright (C) 2013 Center for Quantitative Sciences/VUMC
+[shengq1@cqs2 glmvc]$ mono glmvc.exe
+General Linear Model Based Somatic Mutation Caller (GLMVC) - 1.2.0 
+Those commands are available :
+        call    Call somatic mutation and filter candidates by logistic regression model and annotate result
+        annotation      Annotate mutation using varies tools.
+        validate        Validate somatic mutation in vcf/bed file.
 
-  help          Display more information on a specific command.
-
-  pileup        Initialize candidates from samtools mpileup result.
-
-  filter        Filter candidates by logistic regression model.
-
-  annotation    Annotate mutation using varies tools.
-
-  all           pileup/filter/annotate data
 ```
-1. pileup
+1. call
 ```
-[shengq1@vmps65 rsmc]$ mono rsmc.exe pileup
-RNAseq Somatic Mutation Caller (RSMC) 1.0.0.0
-Copyright (C) 2013 Center for Quantitative Sciences/VUMC
+[shengq1@cqs2 glmvc]$ mono glmvc.exe call
+General Linear Model Based Somatic Mutation Caller (GLMVC) 1.2.0.0
 
-  -t STRING, --type=STRING            Required. Where to read/generate mpileup
-                                      result file (bam/mpileup/console)
+  --help                             Display this help screen.
 
-  -b BAM1,BAM2, --bam=BAM1,BAM2       Bam files used in samtools mpileup (INPUT
-                                      MUST BE normal_bam,tumor_bam), only two
-                                      bam files are allowed and the second one
-                                      will be assumed as from tumor sample
-                                      which contains somatic mutation
+  --error_rate=DOUBLE                (Default: 0.01) Sequencing error rate for
+                                     normal sample test
 
-  -f FILE, --fasta=FILE               Genome fasta file for samtools mpileup
+  --annovar_set_default              (Default: false) Set current setting as
+                                     annovar default setting
 
-  -r STRING, --chromosomes=STRING     Default(all chromosomes in genome fasta
-                                      file) Chromosome names (separted by ',')
+  --annovar_buildver=STRING          Annovar database version, for example:
+                                     hg19)
 
-  -n INT, --read_quality=INT          (Default: 20) Minimum mapQ of read for
-                                      samtools mpileup
+  --annovar_db=DIRECTORY             The directory contains annovar databases
 
-  -m FILE, --mpileup=FILE             Samtools mpileup result file
+  --annovar_protocol=STRING          Annovar protocols, for example:
+                                     refGene,snp138,cosmic68
 
-  -e DOUBLE, --pvalue=DOUBLE          (Default: 0.01) pvalue used for
-                                      significance test
+  --annovar_operation=STRING         Annovar operation, must match with annovar
+                                     protocols, for example: g,f,f
 
-  -q INT, --base_quality=INT          (Default: 20) Minimum base quality for
-                                      mpileup result filter
+  --distance_insertion_bed=FILE      Insertion bed file for distance
+                                     annotation.
 
-  -g DOUBLE, --percentage=DOUBLE      (Default: 0.1) Minimum percentage of
-                                      minor allele at at tumor sample (second
-                                      sample)
+  --distance_deletion_bed=FILE       Deletion bed file for distance annotation.
 
-  -d INT, --read_depth=INT            (Default: 10) Minimum read depth of base
-                                      passed mapping quality filter in each
-                                      sample
+  --distance_junction_bed=FILE       Junction bed file for distance annotation.
 
-  -p, --filter_position               (Default: true) Filter mpileup result
-                                      based on position bias by fisher exact
-                                      test
+  --distance_exon_gtf=FILE           Exon gtf file for distance annotation.
 
-  -s, --filter_strand                 (Default: true) Filter mpileup result
-                                      based on strand bias by fisher exact test
+  --rnaediting_db=FILE               The rna editing database file
 
-  -c INT, --thread_count=INT          (Default: 1) Number of thread
+  -t STRING, --type=STRING           Required. Where to read/generate mpileup
+                                     result file (bam/mpileup/console)
 
-  -o DIRECTORY, --output=DIRECTORY    Required. Output directory
+  --normal=FILE                      Bam file from normal sample
+
+  --tumor=FILE                       Bam file from tumor sample
+
+  -f FILE, --fasta=FILE              Genome fasta file for samtools mpileup
+
+  -r STRING, --chromosomes=STRING    Default(all chromosomes in genome fasta
+                                     file) Chromosome names (separted by ',')
+
+  -n INT, --read_quality=INT         (Default: 20) Minimum mapQ of read for
+                                     samtools mpileup
+
+  -m FILE, --mpileup=FILE            Samtools mpileup result file
+
+  -e DOUBLE, --pvalue=DOUBLE         (Default: 0.05) pvalue used for
+                                     significance test
+
+  -q INT, --base_quality=INT         (Default: 20) Minimum base quality for
+                                     mpileup result filter
+
+  --max_normal_percentage=DOUBLE     (Default: 0.01) Maximum percentage of
+                                     minor allele at normal sample
+
+  --min_read_tumor=INT               (Default: 5) Minimum read count of minor
+                                     allele at tumor sample
+
+  -g DOUBLE, --percentage=DOUBLE     (Default: 0.1) Minimum percentage of minor
+                                     allele at tumor sample
+
+  -d INT, --read_depth=INT           (Default: 10) Minimum read depth of base
+                                     passed mapping quality filter in each
+                                     sample
+
+  -c INT, --thread_count=INT         (Default: 1) Number of thread, only valid
+                                     when type is bam
+
+  -o STRING, --output=STRING         Required. Output file suffix
+
 ```
-2. filter
+2. annotation, annotate the tsv file generated by call, or vcf file generated by other softwares.
 ```
-[shengq1@vmps65 rsmc]$ mono rsmc.exe filter
-RNAseq Somatic Mutation Caller (RSMC) 1.0.0.0
-Copyright (C) 2013 Center for Quantitative Sciences/VUMC
+[shengq1@cqs2 glmvc]$ mono glmvc.exe annotation
+General Linear Model Based Somatic Mutation Caller (GLMVC) 1.2.0.0
 
-  -v DOUBLE, --pvalue=DOUBLE                 (Default: 0.01) pvalue used for
-                                             significance test
-
-  -q INT, --base_quality=INT                 (Default: 20) Minimum base quality
-                                             for mpileup result filter
-
-  -o FILE, --output=FILE                     Required. Output file
-
-  -d DIRECTORY, --candidate_dir=DIRECTORY    Required. Directory including
-                                             candidate site files
-```
-3. annotation
-```
-[shengq1@vmps65 rsmc]$ mono rsmc.exe annotation
-RNAseq Somatic Mutation Caller (RSMC) 1.0.0.0
-Copyright (C) 2013 Center for Quantitative Sciences/VUMC
+  --help                           Display this help screen.
 
   -i FILE, --input=FILE            Required. Input file generated by filter
                                    function.
 
-  --annovar                        Annotation by annovar.
+  -o FILE, --output=FILE           Output annotated file.
 
   --annovar_set_default            (Default: false) Set current setting as
                                    annovar default setting
 
+  --annovar_buildver=STRING        Annovar database version, for example: hg19)
+
   --annovar_db=DIRECTORY           The directory contains annovar databases
 
-  --annovar_buildver=STRING        Annovar database version (such as hg19,
-                                   mm10)
+  --annovar_protocol=STRING        Annovar protocols, for example:
+                                   refGene,snp138,cosmic68
 
-  --annovar_verdbsnp=STRING        dbSNP version to use
+  --annovar_operation=STRING       Annovar operation, must match with annovar
+                                   protocols, for example: g,f,f
 
-  --annovar_ver1000g=STRING        1000G version
+  --distance_insertion_bed=FILE    Insertion bed file for distance annotation.
 
-  --annovar_veresp=STRING          ESP version
+  --distance_deletion_bed=FILE     Deletion bed file for distance annotation.
 
-  --annovar_genetype=STRING        (Default: refgene) gene definition can be
-                                   refgene , knowngene, ensgene
+  --distance_junction_bed=FILE     Junction bed file for distance annotation.
 
-  --distance                       Annotation by distance to entries from
-                                   assigned bed files.
-
-  --distance_insertion_bed=FILE    Insertion bed file for distance calculation.
-
-  --distance_deletion_bed=FILE     Deletion bed file for distance calculation.
-
-  --distance_junction_bed=FILE     Junction bed file for distance calculation.
-
-  --rnaediting                     Annotation by rna editing database.
+  --distance_exon_gtf=FILE         Exon gtf file for distance annotation.
 
   --rnaediting_db=FILE             The rna editing database file
+
 ```
-4. all (the combination of pileup,filter and annotation)
+3. validate, validate somatic mutation sites using another normal/tumor paired data
 ```
-[shengq1@vmps65 rsmc]$ mono rsmc.exe all
-RNAseq Somatic Mutation Caller (RSMC) 1.0.0.0
-Copyright (C) 2013 Center for Quantitative Sciences/VUMC
+[shengq1@cqs2 glmvc]$ mono glmvc.exe validate
+General Linear Model Based Somatic Mutation Caller (GLMVC) 1.2.0.0
 
-  --annovar                           Annotation by annovar.
+  --help                             Display this help screen.
 
-  --annovar_set_default               (Default: false) Set current setting as
-                                      annovar default setting
+  -v FILE, --validation_file=FILE    Bed format file for somatic mutation
+                                     validation
 
-  --annovar_db=DIRECTORY              The directory contains annovar databases
+  --error_rate=DOUBLE                (Default: 0.01) Sequencing error rate for
+                                     normal sample test
 
-  --annovar_buildver=STRING           Annovar database version (such as hg19,
-                                      mm10)
+  -t STRING, --type=STRING           Required. Where to read/generate mpileup
+                                     result file (bam/mpileup/console)
 
-  --annovar_verdbsnp=STRING           dbSNP version to use
+  --normal=FILE                      Bam file from normal sample
 
-  --annovar_ver1000g=STRING           1000G version
+  --tumor=FILE                       Bam file from tumor sample
 
-  --annovar_veresp=STRING             ESP version
+  -f FILE, --fasta=FILE              Genome fasta file for samtools mpileup
 
-  --annovar_genetype=STRING           (Default: refgene) gene definition can be
-                                      refgene , knowngene, ensgene
+  -r STRING, --chromosomes=STRING    Default(all chromosomes in genome fasta
+                                     file) Chromosome names (separted by ',')
 
-  --distance                          Annotation by distance to entries from
-                                      assigned bed files.
+  -n INT, --read_quality=INT         (Default: 20) Minimum mapQ of read for
+                                     samtools mpileup
 
-  --distance_insertion_bed=FILE       Insertion bed file for distance
-                                      calculation.
+  -m FILE, --mpileup=FILE            Samtools mpileup result file
 
-  --distance_deletion_bed=FILE        Deletion bed file for distance
-                                      calculation.
+  -e DOUBLE, --pvalue=DOUBLE         (Default: 0.05) pvalue used for
+                                     significance test
 
-  --distance_junction_bed=FILE        Junction bed file for distance
-                                      calculation.
+  -q INT, --base_quality=INT         (Default: 20) Minimum base quality for
+                                     mpileup result filter
 
-  --rnaediting                        Annotation by rna editing database.
+  --max_normal_percentage=DOUBLE     (Default: 0.01) Maximum percentage of
+                                     minor allele at normal sample
 
-  --rnaediting_db=FILE                The rna editing database file
+  --min_read_tumor=INT               (Default: 5) Minimum read count of minor
+                                     allele at tumor sample
 
-  -t STRING, --type=STRING            Required. Where to read/generate mpileup
-                                      result file (bam/mpileup/console)
+  -g DOUBLE, --percentage=DOUBLE     (Default: 0.1) Minimum percentage of minor
+                                     allele at tumor sample
 
-  -b BAM1,BAM2, --bam=BAM1,BAM2       Bam files used in samtools mpileup (INPUT
-                                      MUST BE normal_bam,tumor_bam), only two
-                                      bam files are allowed and the second one
-                                      will be assumed as from tumor sample
-                                      which contains somatic mutation
+  -d INT, --read_depth=INT           (Default: 10) Minimum read depth of base
+                                     passed mapping quality filter in each
+                                     sample
 
-  -f FILE, --fasta=FILE               Genome fasta file for samtools mpileup
+  -c INT, --thread_count=INT         (Default: 1) Number of thread, only valid
+                                     when type is bam
 
-  -r STRING, --chromosomes=STRING     Default(all chromosomes in genome fasta
-                                      file) Chromosome names (separted by ',')
+  -o STRING, --output=STRING         Required. Output file suffix
 
-  -n INT, --read_quality=INT          (Default: 20) Minimum mapQ of read for
-                                      samtools mpileup
-
-  -m FILE, --mpileup=FILE             Samtools mpileup result file
-
-  -e DOUBLE, --pvalue=DOUBLE          (Default: 0.01) pvalue used for
-                                      significance test
-
-  -q INT, --base_quality=INT          (Default: 20) Minimum base quality for
-                                      mpileup result filter
-
-  -g DOUBLE, --percentage=DOUBLE      (Default: 0.1) Minimum percentage of
-                                      minor allele at at tumor sample (second
-                                      sample)
-
-  -d INT, --read_depth=INT            (Default: 10) Minimum read depth of base
-                                      passed mapping quality filter in each
-                                      sample
-
-  -p, --filter_position               (Default: true) Filter mpileup result
-                                      based on position bias by fisher exact
-                                      test
-
-  -s, --filter_strand                 (Default: true) Filter mpileup result
-                                      based on strand bias by fisher exact test
-
-  -c INT, --thread_count=INT          (Default: 1) Number of thread
-
-  -o DIRECTORY, --output=DIRECTORY    Required. Output directory
 ```
-5. example
+4. example
 ```
-mono ~/rsmc/rsmc.exe 
-     all 
+mono glmvc.exe 
+     call
      -t bam 
      -b tophat2/NT/accepted_hits.bam,tophat2/TP/accepted_hits.bam 
      -f hg19/hg19_chr.fa 
      -c 8 
      -o result 
-     --annovar 
      --annovar_buildver hg19  
-     --rnaediting 
      --rnaediting_db rnaediting/hg19.txt 
-     --distance 
      --distance_insertion_bed tophat2/TP/insertions.bed 
      --distance_deletion_bed tophat2/TP/deletions.bed 
      --distance_junction_bed tophat2/TP/junctions.bed

@@ -13,4 +13,4 @@ You need to define some program locations and parameter sets in the configuratio
 </config>
 ```
 
-remember to change the annovar paramters and the samtools location to right one.
+remember to change the annovar paramters to right one.

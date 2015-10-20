@@ -33,6 +33,8 @@ After re-login into system, you can validate the installation using following co
 
 # [samtools] (http://samtools.sourceforge.net/) for pileup
 
+Old version of samtools may not generate base position in read correctly. samtools version 1.1+ is highly recommended.
+
 # [R] (http://www.r-project.org/) for filter
 
 brglm and stringr packages are required.

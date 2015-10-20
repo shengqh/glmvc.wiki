@@ -1,4 +1,4 @@
-You need to define some program locations and parameter sets in the configuration file (rsmc.linux or rsmc.win)
+You need to define some program locations and parameter sets in the configuration file (glmvc.linux or glmvc.win)
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -10,7 +10,6 @@ You need to define some program locations and parameter sets in the configuratio
       <parameter name="operation" default="g,f,f" />
     </parameterset>
   </program>
-  <program name="samtools" command="/home/shengq1/local/bin/samtools/samtools" defaultparameterset="" />
 </config>
 ```
 

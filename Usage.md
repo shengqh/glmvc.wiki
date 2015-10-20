@@ -1,10 +1,11 @@
 ```
 [shengq1@cqs2 glmvc]$ mono glmvc.exe
-General Linear Model Based Somatic Mutation Caller (GLMVC) - 1.2.0 
+General Linear Model Based Somatic Mutation Caller (GLMVC) - 1.2.3 - Quanhu SHENG (quanhu.sheng@vanderbilt.edu/shengqh@gmail.com) - CQS/VUMC
 Those commands are available :
         call    Call somatic mutation and filter candidates by logistic regression model and annotate result
         annotation      Annotate mutation using varies tools.
         validate        Validate somatic mutation in vcf/bed file.
+        extract extract base composition of sites in vcf/bed file.
 
 ```
 # call

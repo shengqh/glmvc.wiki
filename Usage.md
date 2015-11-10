@@ -248,6 +248,7 @@ mono glmvc.exe \
 		 --annovar_buildver hg19 \
 		 --annovar_protocol refGene,snp138,cosmic70 \
 		 --annovar_operation g,f,f \
+		 --annovar_db human_db \
 		 --distance_exon_gtf Homo_sapiens.GRCh37.75.M.gtf \
 		 --normal TCGA-A7-A0D9-RNA-NT.rmdup.split.recal.bam \
 		 --tumor TCGA-A7-A0D9-RNA-TP.rmdup.split.recal.bam \

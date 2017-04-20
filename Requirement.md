@@ -8,7 +8,7 @@ For linux user, you may want to download and install mono source code as followi
 
 	git clone git://github.com/mono/mono.git
 	cd mono
-	./autogen.sh --prefix=/scratch/cqs/shengq1/mono 
+	./autogen.sh --prefix=/scratch/cqs/shengq1/mono --enable-btls=no 
 	make
 	make install
 

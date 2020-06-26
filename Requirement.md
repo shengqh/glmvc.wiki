@@ -44,10 +44,10 @@ brglm and stringr packages are required.
 install.packages("brglm","stringr")
 ```
 
-# [annovar] (http://www.openbioinformatics.org/annovar/) for annotation
+# [annovar] (https://doc-openbio.readthedocs.io/projects/annovar/en/latest/) for annotation
 
 In order to use table_annovar.pl, you need to download required databases using following script:
-```
+```bash
 #assume that you have already put annovar directory into your path
 mkdir humandb
 annotate_variation.pl -buildver hg19 -downdb gene humandb/

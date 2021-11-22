@@ -41,7 +41,7 @@ brglm and stringr packages are required.
 
 ```
 #after you start R, install brglm and stringr packages
-install.packages("brglm","stringr")
+install.packages(c("brglm","stringr"))
 ```
 
 # [annovar] (https://doc-openbio.readthedocs.io/projects/annovar/en/latest/) for annotation
